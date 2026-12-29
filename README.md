@@ -29,6 +29,6 @@ The app uses plain HTML, CSS, and JavaScript. It has no build step or runtime de
 
 ## Publish updates
 
-Push a commit to `main` and GitHub Actions validates the browser scripts and publishes the static site. On Windows, `./scripts/publish.ps1` pushes an already committed update using your existing GitHub CLI login. A fork can enable the same workflow under **Settings → Pages → Source → GitHub Actions**.
+Push a commit to `main` and GitHub Pages rebuilds the static site. On Windows, `./scripts/publish.ps1` checks the JavaScript and pushes an already committed update using your existing GitHub CLI login. To enable the same publishing flow on a fork, select **Settings → Pages → Deploy from a branch**, then select **main** and **/ (root)**.
 
 The source is available under the [MIT License](LICENSE).
