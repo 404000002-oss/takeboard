@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Takeboard — Video take review</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span aria-hidden="true">◧</span> Takeboard</div>
+    <div class="exports">
+      <button id="export-markdown" disabled>Export Markdown</button>
+      <button id="export" class="primary" disabled>Export HTML</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Compare video takes</h1>
+      <p>Review versions of a shot, choose a take, and send a timecoded review.</p>
+    </section>
+    <section class="board" aria-label="Video comparison">
+      <div class="drop" id="drop">
+        <p>Drop video files here</p>
+        <label class="button primary" for="files">Choose videos</label>
+        <input id="files" type="file" multiple accept="video/*,.mp4,.webm,.mov,.mkv">
+        <button id="demo">Load demo</button>
+      </div>
+      <p id="status" role="status" hidden></p>
+      <div id="takes" class="takes"></div>
+      <div class="transport" id="transport" hidden>
+        <button id="play" type="button">Play</button>
+        <button id="back" type="button" aria-label="Back one second">−1s</button>
+        <button id="forward" type="button" aria-label="Forward one second">+1s</button>
+        <label class="visually-hidden" for="timeline">Shared timeline</label>
+        <input id="timeline" type="range" min="0" max="0" step="0.001" value="0">
+        <output id="time" for="timeline">00:00.000</output>
+      </div>
+    </section>
+    <section class="review" id="frames" hidden>
+      <h2>Frame strip</h2>
+      <p id="frame-status" role="status"></p>
+      <div id="frame-strip" class="frame-strip"></div>
+    </section>
+    <section class="review">
+      <h2>Review notes</h2>
+      <form id="note-form">
+        <label>Take <select id="note-take" required disabled></select></label>
+        <label class="note-field">Note <input id="note-text" required maxlength="1000" placeholder="What should change?" disabled></label>
+        <button id="add-note" type="submit" disabled>Add at playhead</button>
+      </form>
+      <p id="empty-notes">Timecoded notes and frame captures appear here.</p>
+      <ol id="notes"></ol>
+    </section>
+  </main>
+</body>
+</html>
